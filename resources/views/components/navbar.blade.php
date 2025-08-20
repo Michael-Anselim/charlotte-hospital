@@ -59,7 +59,7 @@
         Contact Us
       </a>
       <a href="{{ route('donate') }}">
-        <button class="bg-green-700 text-white px-4 py-2 rounded-lg hover:bg-green-900 font-semibold">
+        <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 font-semibold">
           Get  Involved through Donation
         </button>
       </a>
@@ -152,7 +152,7 @@
         </li>
         <li>
           <a href="{{ route('donate') }}">
-            <button class="bg-[#3E5F44] text-white px-4 py-2 rounded-lg hover:bg-[#0F828C] w-full font-semibold">
+            <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 w-full font-semibold">
               Get  Involved through Donation
             </button>
           </a>

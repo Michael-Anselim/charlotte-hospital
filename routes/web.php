@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return view('index');
@@ -40,3 +42,34 @@ Route::get('/donate', function () {
 Route::get('/contact', function () {
     return view('pages.contact');
 })->name('contact');
+Route::get('/admin',[PostController:: class, 'show'])->name('admin');
+
+Route::get('/add', function () {
+    return view('pages.add-news');
+})->name('add-news');
+
+Route::post('/add', [PostController:: class, 'store'])->name('add-post');
+
+Route::get('/{post}/edit', [PostController:: class, 'edit'])->name('edit-news');
+
+Route::patch('/update/{post}', [PostController:: class, 'update'])->name('update-news');
+
+//Route Group for Uploading and News
+Route::group(['middleware' => 'auth'], function(){
+    Route::get('/admin', [PostController::class, 'show'])->name('admin');
+    Route::get('/add', function () {
+        return view('pages.add-news');
+    })->name('add-news');
+    Route::post('/add', [PostController::class, 'store'])->name('add-post');
+    Route::get('/{post}/edit', [PostController::class, 'edit'])->name('edit-news');
+    Route::put('/update/{post}', [PostController::class, 'update'])->name('update-news');
+    Route::delete('/delete/{post}', [PostController::class, 'destroy'])->name('delete-news');
+    Route::post('/logout', [UserController::class, 'logout'])->name('logout');
+});
+
+
+
+Route::get('/login', function(){
+    return view('pages.login');
+});
+Route::post('/login', [UserController::class, 'login'])->name('login');

@@ -44,11 +44,11 @@
             </li>
           </ul>
     <div class="border border-gray-200 bg-gray-200 rounded-2xl h-3 mt-3  mb-3 md:mt-6 md:mb-6 outline-0">
-      <div class="border border-green-200/10 rounded-2xl bg-green-900 h-1.5 p-1 w-50 outline-0">
+      <div class="border border-green-200/10 rounded-2xl bg-green-600 h-1.5 p-1 w-50 outline-0">
       </div>
     </div>
     <div class="flex justify-center mt-3">
-      <a href="" class="bg-green-700 px-4 py-2 rounded-md text-white font-medium hover:bg-green-900">
+      <a href="" class="bg-green-600 px-4 py-2 rounded-md text-white font-medium hover:bg-green-700">
         Read More
       </a>
     </div>
@@ -66,11 +66,11 @@
       Nihil laboriosam vitae perspiciatis maxime deleniti nesciunt saepe.
     </p>
     <div class="border border-gray-200 bg-gray-200 rounded-2xl h-3 mt-3  mb-3 md:mt-6 md:mb-6 outline-0">
-      <div class="border border-green-200/10 rounded-2xl bg-green-900 h-1.5 p-1 w-70 outline-0">
+      <div class="border border-green-200/10 rounded-2xl bg-green-600 h-1.5 p-1 w-70 outline-0">
       </div>
     </div>
     <div class="flex justify-center mt-3">
-      <a href="" class="bg-green-700 px-4 py-2 rounded-md text-white font-medium hover:bg-green-900">
+      <a href="" class="bg-green-600 px-4 py-2 rounded-md text-white font-medium hover:bg-green-700">
         Read More
       </a>
     </div>
@@ -88,11 +88,11 @@
       Nihil laboriosam vitae perspiciatis maxime deleniti nesciunt saepe.
     </p>
     <div class="border border-gray-200 bg-gray-200 rounded-2xl h-3 mt-3  mb-3 md:mt-6 md:mb-6 outline-0">
-      <div class="border border-green-200/10 rounded-2xl bg-green-900 h-1.5 p-1 w-80 outline-0">
+      <div class="border border-green-200/10 rounded-2xl bg-green-600 h-1.5 p-1 w-80 outline-0">
       </div>
     </div>
     <div class="flex justify-center mt-3">
-      <a href="" class="bg-green-700 px-4 py-2 rounded-md text-white font-medium hover:bg-green-900">
+      <a href="" class="bg-green-600 px-4 py-2 rounded-md text-white font-medium hover:bg-green-700">
         Read More
       </a>
     </div>
