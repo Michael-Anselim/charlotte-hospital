@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ContactController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
@@ -27,9 +28,7 @@ Route::get('/specialist', function () {
     return view('pages.specialist-clinics');
 })->name('specialist-clinics');
 
-Route::get('/news', function () {
-    return view('pages.news');
-})->name('news');
+Route::get('/news', [PostController::class, 'showInWeb'])->name('news');
 
 Route::get('/internships', function () {
     return view('pages.internships');
@@ -39,9 +38,8 @@ Route::get('/donate', function () {
     return view('pages.donate');
 })->name('donate');
 
-Route::get('/contact', function () {
-    return view('pages.contact');
-})->name('contact');
+Route::get('/contact', [ContactController::class, 'show'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 Route::get('/admin',[PostController:: class, 'show'])->name('admin');
 
 Route::get('/add', function () {

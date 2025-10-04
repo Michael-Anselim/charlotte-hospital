@@ -7,9 +7,9 @@
     <div class="flex flex-col md:flex-row justify-center items-stretch gap-6 shadow-lg rounded-lg overflow-hidden">
       <!-- Contact Form Section -->
       <div class="bg-white p-6 md:p-8 flex-1">
-        <form action="#" method="POST" class="space-y-4">
+        <form action="{{ route('contact.store') }}" method="POST" class="space-y-4">
+          @csrf
           <h2 class="text-xl font-semibold mb-4">Send Us a Message</h2>
-          
           <div>
             <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
             <input type="text" id="name" name="name" required 

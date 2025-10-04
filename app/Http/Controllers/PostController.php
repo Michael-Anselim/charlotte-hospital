@@ -4,16 +4,24 @@ namespace App\Http\Controllers;
 
 use App\Models\Post;
 use Illuminate\Http\Request;
+use Storage;
 
 class PostController extends Controller
 {
     public function store (Request $request){
         $validated = $request->validate([
         'title' => 'required|string',
-        'image' => 'required',
+        'image' => 'required|image|mimes:png,jpg,jpeg,gif|max:2048',
         'description' => 'required|string',
         'time'=> 'date',
         ]);
+
+        //Handling Image upload
+        if($request->hasFile('image')){
+            $image = $request->file('image');
+            $imagePath = $image->store('posts', 'public');
+            $validated['image'] = $imagePath;
+        }
         Post::create($validated);
         return redirect()->route('admin')->with('success', 'Post Successfully Created');
     }
@@ -21,16 +29,32 @@ class PostController extends Controller
         $posts = Post::all();
         return view('pages.admin', compact('posts'));
     }
+    public function showInWeb(Post $post){
+        $posts = Post::all();
+        return view('pages.news', compact('posts'));
+    }
     public function edit(Post $post){
         return view('pages.edit-news', compact('post'));
     }
     public function update(Request $request, Post $post){
         $validated = $request->validate([
         'title' => 'required|string',
-        'image' => 'required',
+        'image' => 'sometimes|image|mimes:png,jpg,jpeg|max:2048',
         'description' => 'required|string',
         'time'=> 'date',
         ]);
+        //Handling Image update
+        if($request->hasFile('image')){
+        if($post->image && Storage::disk('public')->exists($post->image)){
+            Storage::disk('public')->delete($post->image);
+        }
+            $image = $request->file('image');
+            $imagePath = $image->store('posts', 'public');
+            $validated['image'] = $imagePath;
+        }else {
+            $validated['image']= $post->image;
+        }
+        $validated['time'] = now();
         $post->update($validated);
         return redirect()->route('admin')->with('success', 'Post Successfully Updated');
     }

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use PhpParser\Node\Expr\Cast;
 
 /**
  * @property int $id
@@ -30,6 +31,9 @@ class Post extends Model
         'title',
         'image',
         'description',
-        'time',
+        'time' => 'datetime',
+    ];
+    protected $casts = [
+        'time' => 'date'
     ];
 }
