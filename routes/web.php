@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\MailController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
@@ -38,8 +39,9 @@ Route::get('/donate', function () {
     return view('pages.donate');
 })->name('donate');
 
-Route::get('/contact', [ContactController::class, 'show'])->name('contact');
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
+Route::get('/contact', [MailController::class, 'show'])->name('contact');
+Route::post('/contact', [MailController::class, 'send'])->name('contact.send');
+
 Route::get('/admin',[PostController:: class, 'show'])->name('admin');
 
 Route::get('/add', function () {

@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -16,24 +17,21 @@ class ContactFormMail extends Mailable
     /**
      * Create a new message instance.
      */
-    public function __construct()
+    public $data;
+    public function __construct($data)
     {
-        $this->formData = $formData;
+        $this->data = $data;
     }
 
     /**
      * Get the message envelope.
      */
-    public function envelope(): Envelope
+    public function envelope()
     {
-        return new Envelope(
-            subject: 'Contact Form Mail',
+        return new envelope(
+            from: new Address($this->data['email'], $this->data['name']),
+            subject: $this->data['subject'],
         );
-    }
-    public function build(){
-        return $this->subject('New Contact Form Submission:'. $this->formData['subject'])
-        ->replyTo($this->formData['email'])
-        ->view('pages.mailtemplate');
     }
 
     /**
@@ -42,7 +40,7 @@ class ContactFormMail extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'view.name',
+            view: 'pages.mailtemplate',
         );
     }
 
