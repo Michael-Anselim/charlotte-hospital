@@ -36,7 +36,7 @@
         @foreach ($posts->skip(1) as $post)
           <div class="border-b border-gray-200/70 pt-4">
             <h2 class="font-semibold text-justify mb-3 line-clamp-3 hover:text-green-700 ">
-              <a href="#">
+              <a href="/news/$post->id">
                 {{ $post->title }}
               </a>
             </h2>

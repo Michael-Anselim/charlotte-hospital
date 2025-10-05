@@ -13,8 +13,9 @@
   <!-- News Grid -->
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
     <!-- News Card 1 -->
+    @foreach ($posts as $post)
     <article class="bg-[#F8F8F8] rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
-      <img src="images/mision.png" alt="Mission related news" class="size-fit"
+      <img src="{{ asset('storage/'. $post->image) }}" alt="Mission related news" class="size-fit"
       loading="lazy">
       <div class="p-5">
         <div class="flex items-center text-gray-500 text-sm mb-2">
@@ -23,13 +24,13 @@
             <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 0 0 0-1.5h-3.25V5Z"
             clip-rule="evenodd" />
           </svg>
-          <time datetime="2025-07-25">
-            July 25, 2025
+          <time datetime="{{ $post->created_at }}">
+            {{ $post->created_at }}
           </time>
         </div>
         <h2 class="font-semibold mb-3 line-clamp-2 hover:text-green-700">
-          <a href="#">
-            News title One News title One News title One News title One...
+          <a href="{{ $post->id }}">
+            {{ $post->title }}
           </a>
         </h2>
         <a href="#" class="flex items-center font-medium text-green-600 hover:text-green-800">
@@ -41,65 +42,8 @@
           </svg>
         </a>
       </div>
-    </article>
-    <article class="bg-[#F8F8F8] rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
-      <img src="images/mision.png" alt="Mission related news" class="size-fit"
-      loading="lazy">
-      <div class="p-5">
-        <div class="flex items-center text-gray-500 text-sm mb-2">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-          class="w-4 h-4 mr-1">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 0 0 0-1.5h-3.25V5Z"
-            clip-rule="evenodd" />
-          </svg>
-          <time datetime="2025-07-25">
-            July 25, 2025
-          </time>
-        </div>
-        <h2 class="font-semibold mb-3 line-clamp-2 hover:text-green-700">
-          <a href="#">
-            News title One News title One News title One News title One...
-          </a>
-        </h2>
-        <a href="#" class="flex items-center font-medium text-green-600 hover:text-green-800">
-          Read More
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-          class="w-4 h-4 ml-1">
-            <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z"
-            clip-rule="evenodd" />
-          </svg>
-        </a>
-      </div>
-    </article>
-    <article class="bg-[#F8F8F8] rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
-      <img src="images/mision.png" alt="Mission related news" class="size-fit"
-      loading="lazy">
-      <div class="p-5">
-        <div class="flex items-center text-gray-500 text-sm mb-2">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-          class="w-4 h-4 mr-1">
-            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 0 0 0-1.5h-3.25V5Z"
-            clip-rule="evenodd" />
-          </svg>
-          <time datetime="2025-07-25">
-            July 25, 2025
-          </time>
-        </div>
-        <h2 class="font-semibold mb-3 line-clamp-2 hover:text-green-700">
-          <a href="#">
-            News title One News title One News title One News title One...
-          </a>
-        </h2>
-        <a href="#" class="flex items-center font-medium text-green-600 hover:text-green-800">
-          Read More
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-          class="w-4 h-4 ml-1">
-            <path fill-rule="evenodd" d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z"
-            clip-rule="evenodd" />
-          </svg>
-        </a>
-      </div>
-    </article>
+    </article>        
+    @endforeach
     ...
   </div>
   <!-- View All Link -->

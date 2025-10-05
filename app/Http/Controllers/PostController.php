@@ -29,10 +29,17 @@ class PostController extends Controller
         $posts = Post::all();
         return view('pages.admin', compact('posts'));
     }
-    public function showInWeb(Post $post){
-        $posts = Post::all();
-        return view('pages.news', compact('posts'));
-    }
+public function showInWeb()
+{
+    $posts = Post::orderBy('created_at', 'desc')->get();
+    return view('pages.news', compact('posts'));
+}
+
+public function showSummary()
+{
+    $posts = Post::latest()->get();
+    return view('index', compact('posts'));
+}
     public function edit(Post $post){
         return view('pages.edit-news', compact('post'));
     }
