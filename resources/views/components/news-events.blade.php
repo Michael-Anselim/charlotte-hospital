@@ -16,8 +16,8 @@
         @foreach ($posts as $post)
             <article
                 class="bg-[#F8F8F8] rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
-                <img src="{{ asset('storage/' . $post->image) }}" alt="Mission related news" class="h-64"
-                    loading="lazy">
+                <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title, '-image' }}"
+                    class="h-64 mx-auto" loading="lazy">
                 <div class="p-5">
                     <div class="flex items-center text-gray-500 text-sm mb-2">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
