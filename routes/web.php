@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\ContactController;
 use App\Http\Controllers\MailController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PostController;
@@ -42,7 +41,7 @@ Route::get('/donate', function () {
 Route::get('/contact', [MailController::class, 'show'])->name('contact');
 Route::post('/contact', [MailController::class, 'send'])->name('contact.send');
 
-Route::get('/admin',[PostController:: class, 'show'])->name('admin');
+Route::get('/admin',[PostController:: class, 'index'])->name('admin');
 
 Route::get('/add', function () {
     return view('pages.add-news');
