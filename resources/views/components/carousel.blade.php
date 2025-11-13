@@ -1,4 +1,4 @@
-<div class="flex flex-col lg:flex-row justify-center gap-6 px-4 md:px-8 lg:px-10 py-4 bg-[#F8F8F8]">
+<div class="flex flex-col lg:flex-row justify-center items-center gap-6 px-4 md:px-8 lg:px-10 py-4 bg-[#F8F8F8]">
     <!-- Carousel Column -->
     <div class="w-full lg:w-2/3 shadow-md rounded-lg overflow-hidden">
         <div id="default-carousel" class="relative" data-carousel="slide">

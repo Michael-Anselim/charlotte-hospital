@@ -34,6 +34,6 @@ class Post extends Model
         'time' => 'datetime',
     ];
     protected $casts = [
-        'time' => 'date'
+        'time' => 'date:Y-m-d',
     ];
 }

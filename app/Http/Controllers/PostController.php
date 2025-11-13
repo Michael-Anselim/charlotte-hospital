@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Storage;
 
@@ -13,7 +14,7 @@ class PostController extends Controller
             'title' => 'required|string',
             'image' => 'required|image|mimes:png,jpg,jpeg,gif|max:2048',
             'description' => 'required|string',
-            'time'=> 'date',
+            'time'=> Carbon::now()->format('Y-m-d H:i:s'),
             ]);
 
             //Handling Image upload
@@ -37,7 +38,7 @@ class PostController extends Controller
 
         public function showSummary()
         {
-            $posts = Post::latest(2)->get();
+            $posts = Post::latest(3)->get();
             return view('index', compact('posts'));
         }
         public function edit(Post $post){

@@ -7,7 +7,7 @@ use App\Http\Controllers\UserController;
 
 Route::get('/', function () {
     return view('index');
-});
+})->name('homepage');
 Route::get('/us', function () {
     return view('pages.who-we-are');
 })->name('who-we-are');
@@ -43,23 +43,13 @@ Route::post('/contact', [MailController::class, 'send'])->name('contact.send');
 
 Route::get('/admin',[PostController:: class, 'index'])->name('admin');
 
-Route::get('/add', function () {
-    return view('pages.add-news');
-})->name('add-news');
-
-Route::post('/add', [PostController:: class, 'store'])->name('add-post');
-
-Route::get('/{post}/edit', [PostController:: class, 'edit'])->name('edit-news');
-
-Route::patch('/update/{post}', [PostController:: class, 'update'])->name('update-news');
-
 //Route Group for Uploading and News
 Route::group(['middleware' => 'auth'], function(){
-    Route::get('/admin', [PostController::class, 'show'])->name('admin');
-    Route::get('/add', function () {
+    Route::get('/admin', [PostController::class, 'index'])->name('admin');
+    Route::get('post/add', function () {
         return view('pages.add-news');
     })->name('add-news');
-    Route::post('/add', [PostController::class, 'store'])->name('add-post');
+    Route::post('add', [PostController::class, 'store'])->name('add-post');
     Route::get('/{post}/edit', [PostController::class, 'edit'])->name('edit-news');
     Route::put('/update/{post}', [PostController::class, 'update'])->name('update-news');
     Route::delete('/delete/{post}', [PostController::class, 'destroy'])->name('delete-news');
