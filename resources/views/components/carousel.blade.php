@@ -6,16 +6,20 @@
             <div class="relative h-48 sm:h-64 md:h-80 lg:h-96 overflow-hidden">
                 <!-- Carousel items (1-5) -->
                 <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                    <img src="images/carousel/slider2.png" class=" block w-full h-full object-cover" alt="...">
+                    <img src="images/carousel/slider2.png" class=" block w-full h-full object-cover" alt="..."
+                        loading="lazy">
                 </div>
                 <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                    <img src="images/carousel/slider3.png" class=" block w-full h-full object-cover" alt="...">
+                    <img src="images/carousel/slider3.png" class=" block w-full h-full object-cover" alt="..."
+                        loading="lazy">
                 </div>
                 <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                    <img src="images/carousel/slider4.png" class=" block w-full h-full object-cover" alt="...">
+                    <img src="images/carousel/slider4.png" class=" block w-full h-full object-cover" alt="..."
+                        loading="lazy">
                 </div>
                 <div class="hidden duration-700 ease-in-out" data-carousel-item>
-                    <img src="images/carousel/slider5.png" class=" block w-full h-full object-cover" alt="...">
+                    <img src="images/carousel/slider5.png" class=" block w-full h-full object-cover" alt="..."
+                        loading="lazy">
                 </div>
             </div>
             <!-- Carousel controls-->
@@ -44,7 +48,8 @@
     <!-- Welcome note Column -->
     <article
         class="max-w-sm bg-[#F8F8F8] border border-gray-200 shadow-md rounded-lg px-4 md:px-6 py-4 hover:shadow-2xl transition-all duration-300 ease-in-out overflow-hidden">
-        <img src="images/leaders/manager.png" alt="Welcome Note Image" class="h-48 w-96 object-cover mb-4">
+        <img src="images/leaders/manager.png" alt="Welcome Note Image" class="h-48 w-96 object-cover mb-4 "
+            loading="lazy">
         <x-h2>
             -Welcome to St. Hildergard Health Center-
         </x-h2>

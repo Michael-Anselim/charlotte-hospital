@@ -2,7 +2,7 @@
     <!--Desktop Menu-->
     <div class="hidden 2xl:flex space-x-50 justify-center px-2 py-4">
         <div class="flex gap-4 items-center">
-            <img src="images/logo.png" alt="Logo" class="h-9" s>
+            <img src="images/logo.png" alt="Logo" class="h-9" loading="lazy">
             <span class="text-2xl text-gray-900 font-bold">
                 St. Hildergard Health Center
             </span>
@@ -73,7 +73,7 @@
     <!--Small screen menu-->
     <div class="2xl:hidden  max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
         <a href="#" class="flex items-center space-x-3 rtl:space-x-reverse">
-            <img src="images/logo.png" class="h-8" alt="Logo" />
+            <img src="images/logo.png" class="h-8" alt="Logo" loading="lazy" />
             <span class="self-center text-1xl font-semibold whitespace-nowrapwhite">
                 St. Hildergard Health Center
             </span>

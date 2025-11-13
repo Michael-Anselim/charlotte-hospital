@@ -11,7 +11,7 @@
     <div
         class="border-gray-200 shadow-lg lg:w-1/4 md:w-full p-4 text-justify bg-[#F8F8F8] rounded-lg hover:shadow-2xl transition-all duration-300 ease-in-out">
         <div class="px-4 md:px-6 lg:px-8 py-4">
-            <img src="images/getInvolved/services.png" alt="" class="h-32 md:h-42 mx-auto mb-3">
+            <img src="images/getInvolved/services.png" alt="" class="h-32 md:h-42 mx-auto mb-3" loading="lazy">
             <x-h2>
                 Our Services
             </x-h2>
@@ -61,7 +61,8 @@
     <div
         class="border-gray-200 shadow-lg lg:w-1/4 md:w-full p-4 text-justify bg-[#F8F8F8] rounded-lg hover:shadow-2xl transition-all duration-300 ease-in-out">
         <div class="px-4 md:px-6 lg:px-8 py-4">
-            <img src="images/getInvolved/workwithus.png" alt="" class="h-32 md:h-42 mx-auto mb-3">
+            <img src="images/getInvolved/workwithus.png" alt="" class="h-32 md:h-42 mx-auto mb-3"
+                loading="lazy">
             <x-h2>
                 Work with Us
             </x-h2>
@@ -85,7 +86,7 @@
     <div
         class="border-gray-200 shadow-lg lg:w-1/4 md:w-full p-4 text-justify bg-[#F8F8F8] rounded-lg hover:shadow-2xl transition-all duration-300 ease-in-out">
         <div class="px-4 md:px-6 lg:px-8 py-4">
-            <img src="images/getInvolved/donate.png" alt="" class="h-32 md:h-42 mx-auto mb-3">
+            <img src="images/getInvolved/donate.png" alt="" class="h-32 md:h-42 mx-auto mb-3" loading="lazy">
             <x-h2>
                 Donate
             </x-h2>
